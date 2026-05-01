@@ -1,9 +1,40 @@
-#+title: README
+#+title: rules_hashicorp
 
-* rules_hashicorp
-I find it quite annoying to update a boatload of =http_archive='s when pulling in dependencies from =releases.hashicorp.com=.
+Fetches Hashicorp tool binaries (Consul, Vault, Nomad, Terraform, etc.) from =releases.hashicorp.com=, managing versions and platform-specific downloads in a single place rather than a collection of =http_archive= calls.
 
-This ruleset fetches the dependencies and hashes from the releases directory and loads them.
-** version
-** installation
-** usage
+* Installation
+Add this to your =MODULE.bazel= file:
+
+#+begin_src python
+bazel_dep(name = "rules_hashicorp", version = "0.1.0")
+
+#+end_src
+
+* Usage
+Declare the tools and versions you need via the extension, then reference the resulting targets in your BUILD files.
+#+begin_src python
+hashicorp_deps = use_extension("@rules_hashicorp//:hashicorp_extension.bzl", "hashicorp_deps")
+# define your hashicorp products
+hashicorp_deps.product(
+    arches = [
+        "amd64",
+        "aarch64",
+    ],
+    oses = [
+        "macosx",
+        "linux",
+        "windows",
+    ],
+    product = "nomad",
+    version = "1.3.3",
+)
+# use them
+use_repo(
+    hashicorp_deps,
+    "nomad_linux_aarch64",
+    "nomad_linux_amd64",
+    "nomad_macosx_aarch64",
+    "nomad_macosx_amd64",
+    "nomad_windows_amd64",
+)
+#+end_src
