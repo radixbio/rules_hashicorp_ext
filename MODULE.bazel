@@ -1,5 +1,28 @@
 module(
     name = "rules_hashicorp",
+    version = "0.2.0",
 )
 
 bazel_dep(name = "bazel_skylib", version = "1.8.2")
+bazel_dep(name = "platforms", version = "1.0.0")
+
+hashicorp_dev_deps = use_extension("//:hashicorp_extension.bzl", "hashicorp_deps", dev_dependency = True)
+hashicorp_dev_deps.product(
+    arches = [
+        "amd64",
+        "aarch64",
+    ],
+    oses = [
+        "linux",
+        "macosx",
+    ],
+    product = "consul",
+    version = "1.16.6",
+)
+use_repo(
+    hashicorp_dev_deps,
+    "consul_linux_aarch64",
+    "consul_linux_amd64",
+    "consul_macosx_aarch64",
+    "consul_macosx_amd64",
+)
