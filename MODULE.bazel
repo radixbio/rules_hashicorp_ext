@@ -3,8 +3,8 @@ module(
     version = "0.2.0",
 )
 
-bazel_dep(name = "bazel_skylib", version = "1.9.0")
-bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "bazel_skylib", version = "1.9.2")
+bazel_dep(name = "platforms", version = "1.1.0")
 
 hashicorp_dev_deps = use_extension("//:hashicorp_extension.bzl", "hashicorp_deps", dev_dependency = True)
 hashicorp_dev_deps.product(
