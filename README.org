@@ -9,6 +9,7 @@ Add this to your =MODULE.bazel= file:
 bazel_dep(name = "rules_hashicorp", version = "0.2.0")
 archive_override(
     module_name = "rules_hashicorp",
+    integrity = "sha256-/ekiGe2tcQfO3p2dZKJlmBtHmvfo9G3FqqhvOBN4nXk=",
     strip_prefix = "rules_hashicorp_ext-0.2.0",
     urls = ["https://github.com/radixbio/rules_hashicorp_ext/archive/refs/tags/v0.2.0.tar.gz"],
 )
